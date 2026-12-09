@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Cookie consent goes only through src/lib/consent.ts (Lovable consent module); consentAskEverywhere is true because visitors are in Russia, outside default consent regions.
+- Legal pages (/privacy, /offer) are in Russian and use components/LegalPage; operator details live in OPERATOR in components/SiteFooter.tsx so footer and legal text stay in sync.

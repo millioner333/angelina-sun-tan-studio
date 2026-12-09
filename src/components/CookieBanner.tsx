@@ -67,8 +67,8 @@ export function CookieBanner() {
           if (!modal || e.key !== "Tab" || !panel.current) return;
           const f = panel.current.querySelectorAll<HTMLElement>("button, a, input:not([disabled])");
           const first = f[0], last = f[f.length - 1];
-          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
         }}
         className="mx-auto w-full max-w-lg rounded-lg border border-primary/30 bg-card p-6 text-foreground shadow-2xl"
       >
