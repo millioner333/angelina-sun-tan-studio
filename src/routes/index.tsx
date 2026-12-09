@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import photo from "@/assets/tan_result.jpg.asset.json";
 import { dict, LANGS, type Lang } from "@/lib/i18n";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -159,10 +160,7 @@ function Index() {
         </div>
       </section>
 
-      <footer className="border-t border-border py-10 text-center text-sm text-muted-foreground">
-        <div className="font-display text-xl tracking-[0.3em] text-gold">ANGELINA</div>
-        <p className="mt-2">{t.footer} · {new Date().getFullYear()}</p>
-      </footer>
+      <SiteFooter tagline={t.footer} />
     </div>
   );
 }

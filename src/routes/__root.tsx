@@ -12,9 +12,13 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CONSENT_DEFAULTS } from "../lib/consent-defaults";
+import { CookieBanner } from "../components/CookieBanner";
+import { SiteFooter } from "../components/SiteFooter";
 
 function NotFoundComponent() {
   return (
+    <>
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
@@ -32,6 +36,8 @@ function NotFoundComponent() {
         </div>
       </div>
     </div>
+    <SiteFooter />
+    </>
   );
 }
 
@@ -43,6 +49,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
+    <>
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
@@ -70,6 +77,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         </div>
       </div>
     </div>
+    <SiteFooter />
+    </>
   );
 }
 
@@ -102,6 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    scripts: [{ children: CONSENT_DEFAULTS }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -129,7 +139,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div id="app-root">
+        <Outlet />
+      </div>
+      <CookieBanner />
     </QueryClientProvider>
   );
 }
