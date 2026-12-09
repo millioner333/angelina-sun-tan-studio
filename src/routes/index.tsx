@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import heroAsset from "@/assets/angelina_hero.mp4.asset.json";
 import photo from "@/assets/tan_result.jpg.asset.json";
 import { dict, LANGS, type Lang } from "@/lib/i18n";
 
@@ -10,11 +9,12 @@ export const Route = createFileRoute("/")({
       { title: "ANGELINA — студия моментального загара, Кумертау" },
       { name: "description", content: "Моментальный загар в Кумертау: ровный, естественный оттенок за 15 минут без солнца и солярия." },
     ],
+    links: [{ rel: "preload", href: "/angelina_hero.mp4", as: "video", type: "video/mp4" }],
   }),
   component: Index,
 });
 
-const heroVideo = heroAsset.url;
+const heroVideo = "/angelina_hero.mp4";
 const ids = ["about", "services", "prices", "contact"];
 
 function Index() {
@@ -53,7 +53,7 @@ function Index() {
         <video
           className="absolute inset-0 h-full w-full object-cover"
           src={heroVideo}
-          autoPlay muted loop playsInline
+          autoPlay muted loop playsInline preload="auto"
           poster={photo.url}
         />
         <div className="absolute inset-0 bg-linear-to-b from-background/40 via-background/30 to-background" />
