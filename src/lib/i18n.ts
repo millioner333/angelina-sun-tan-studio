@@ -32,8 +32,8 @@ const ru = {
   steps: ["Сделайте скраб за сутки до процедуры", "Не наносите крем и дезодорант в день визита", "Возьмите свободную тёмную одежду", "Не принимайте душ 6–8 часов после"],
   contactKicker: "Контакты",
   contactTitle: "Ждём вас в студии",
-  address: "г. Кумертау, адрес уточняется",
-  phone: "+7 (000) 000-00-00",
+  address: "г. Кумертау, ул. Карла Маркса, 29, 5-й этаж",
+  phone: "8 (927) 949-91-77",
   hours: "Ежедневно по записи",
   footer: "Студия моментального загара",
 };
@@ -66,8 +66,8 @@ const ba: Dict = {
   steps: ["Процедуранан бер тәүлек алда скраб яһағыҙ", "Килгән көндө крем һәм дезодорант һөртмәгеҙ", "Иркен ҡара кейем алығыҙ", "Унан һуң 6–8 сәғәт душ ҡабул итмәгеҙ"],
   contactKicker: "Бәйләнеш",
   contactTitle: "Һеҙҙе студияла көтәбеҙ",
-  address: "Күмертау ҡ., адрес аныҡлана",
-  phone: "+7 (000) 000-00-00",
+  address: "Күмертау ҡ., Карл Маркс ур., 29, 5-се ҡбат",
+  phone: "8 (927) 949-91-77",
   hours: "Көн һайын яҙылыу буйынса",
   footer: "Шунда уҡ ҡояшта янған төҫ студияһы",
 };
@@ -99,8 +99,8 @@ const en: Dict = {
   steps: ["Exfoliate the day before", "Skip lotion and deodorant on the day", "Bring loose dark clothing", "No shower for 6–8 hours after"],
   contactKicker: "Contact",
   contactTitle: "We look forward to seeing you",
-  address: "Kumertau, address to be confirmed",
-  phone: "+7 (000) 000-00-00",
+  address: "Kumertau, 29 Karl Marx St., 5th floor",
+  phone: "8 (927) 949-91-77",
   hours: "Daily, by appointment",
   footer: "Instant tanning studio",
 };

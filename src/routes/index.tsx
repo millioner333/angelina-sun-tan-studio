@@ -153,7 +153,7 @@ function Index() {
             <p>{t.address}</p>
             <p>{t.hours}</p>
           </div>
-          <a href="tel:+70000000000" className="mt-10 inline-block rounded-full bg-gold px-10 py-4 font-semibold text-primary-foreground transition-transform hover:scale-105">
+          <a href="tel:+79279499177" className="mt-10 inline-block rounded-full bg-gold px-10 py-4 font-semibold text-primary-foreground transition-transform hover:scale-105">
             {t.book} · {t.phone}
           </a>
         </div>
