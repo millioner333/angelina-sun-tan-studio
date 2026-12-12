@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import photo from "@/assets/tan_result.jpg.asset.json";
 import { dict, LANGS, type Lang } from "@/lib/i18n";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -14,6 +13,9 @@ export const Route = createFileRoute("/")({
       { rel: "preload", href: "/angelina_hero.mp4", as: "video", type: "video/mp4" },
       { rel: "preload", href: "/angelina_portrait.mp4", as: "video", type: "video/mp4" },
       { rel: "preload", href: "/angelina_about.mp4", as: "video", type: "video/mp4" },
+      { rel: "preload", href: "/angelina_hero_poster.jpg", as: "image", type: "image/jpeg" },
+      { rel: "preload", href: "/angelina_portrait_poster.jpg", as: "image", type: "image/jpeg" },
+      { rel: "preload", href: "/angelina_about_poster.jpg", as: "image", type: "image/jpeg" },
     ],
   }),
   component: Index,
@@ -22,6 +24,9 @@ export const Route = createFileRoute("/")({
 const heroVideo = "/angelina_hero.mp4";
 const portraitVideo = "/angelina_portrait.mp4";
 const aboutVideo = "/angelina_about.mp4";
+const heroPoster = "/angelina_hero_poster.jpg";
+const portraitPoster = "/angelina_portrait_poster.jpg";
+const aboutPoster = "/angelina_about_poster.jpg";
 const ids = ["about", "services", "prices", "contact"];
 
 function Index() {
@@ -61,13 +66,13 @@ function Index() {
           className="absolute inset-0 h-full w-full object-cover"
           src={heroVideo}
           autoPlay muted loop playsInline preload="auto"
-          poster={photo.url}
+          poster={heroPoster}
         />
         <video
           className="absolute inset-0 h-full w-full object-cover"
           src={portraitVideo}
           autoPlay muted loop playsInline preload="auto"
-          poster={photo.url}
+          poster={portraitPoster}
         />
         <div className="absolute inset-0 bg-linear-to-b from-background/40 via-background/30 to-background" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,var(--background)_100%)]" />
@@ -99,7 +104,7 @@ function Index() {
             className="h-[70vh] max-h-[820px] min-h-[440px] w-full object-cover"
             src={aboutVideo}
             autoPlay muted loop playsInline preload="auto"
-            poster={photo.url}
+            poster={aboutPoster}
           />
           <div className="absolute inset-0 bg-linear-to-b from-background/70 via-transparent to-background" />
         </div>
