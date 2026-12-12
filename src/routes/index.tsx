@@ -13,6 +13,7 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "preload", href: "/angelina_hero.mp4", as: "video", type: "video/mp4" },
       { rel: "preload", href: "/angelina_portrait.mp4", as: "video", type: "video/mp4" },
+      { rel: "preload", href: "/angelina_about.mp4", as: "video", type: "video/mp4" },
     ],
   }),
   component: Index,
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/")({
 
 const heroVideo = "/angelina_hero.mp4";
 const portraitVideo = "/angelina_portrait.mp4";
+const aboutVideo = "/angelina_about.mp4";
 const ids = ["about", "services", "prices", "contact"];
 
 function Index() {
@@ -91,15 +93,20 @@ function Index() {
         </div>
       </section>
 
-      <section id="about" className="mx-auto grid max-w-7xl items-center gap-16 px-6 py-28 md:grid-cols-2">
-        <div className="relative">
-          <div className="absolute -inset-4 rounded-t-full border border-primary/30" />
-          <img src={photo.url} alt="ANGELINA" className="relative aspect-[3/4] w-full rounded-t-full object-cover" loading="lazy" />
+      <section id="about" className="relative">
+        <div className="relative w-full overflow-hidden border-y border-border">
+          <video
+            className="h-[70vh] max-h-[820px] min-h-[440px] w-full object-cover"
+            src={aboutVideo}
+            autoPlay muted loop playsInline preload="auto"
+            poster={photo.url}
+          />
+          <div className="absolute inset-0 bg-linear-to-b from-background/70 via-transparent to-background" />
         </div>
-        <div>
+        <div className="mx-auto max-w-7xl px-6 pb-28 pt-14">
           <p className="text-xs uppercase tracking-[0.4em] text-primary">{t.aboutKicker}</p>
           <h2 className="mt-4 font-display text-5xl leading-tight">{t.aboutTitle}</h2>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{t.aboutText}</p>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">{t.aboutText}</p>
           <div className="mt-12 grid grid-cols-3 gap-6 border-t border-border pt-8">
             {t.stats.map(([a, b]) => (
               <div key={b}>
