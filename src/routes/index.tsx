@@ -61,6 +61,12 @@ function Index() {
           autoPlay muted loop playsInline preload="auto"
           poster={photo.url}
         />
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src={portraitVideo}
+          autoPlay muted loop playsInline preload="auto"
+          poster={photo.url}
+        />
         <div className="absolute inset-0 bg-linear-to-b from-background/40 via-background/30 to-background" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,var(--background)_100%)]" />
         {Array.from({ length: 24 }).map((_, i) => (
@@ -70,30 +76,17 @@ function Index() {
             style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 100}%`, animationDelay: `${(i % 6) * 0.8}s` }}
           />
         ))}
-        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-6 pb-16 pt-28 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="order-2 text-center lg:order-none lg:text-left">
-            <p className="animate-rise text-xs uppercase tracking-[0.4em] text-primary" key={lang + "k"}>{t.tagline}</p>
-            <h1 key={lang} className="animate-rise mt-6 whitespace-pre-line font-display text-6xl leading-[0.95] sm:text-7xl lg:text-8xl">
-              {t.heroTitle.split("\n")[0]}
-              <br />
-              <span className="italic text-gold">{t.heroTitle.split("\n")[1]}</span>
-            </h1>
-            <p className="animate-rise mx-auto mt-8 max-w-xl text-lg text-foreground/80 lg:mx-0" style={{ animationDelay: ".2s" }}>{t.heroText}</p>
-            <div className="animate-rise mt-10 flex flex-wrap justify-center gap-4 lg:justify-start" style={{ animationDelay: ".4s" }}>
-              <a href="#contact" className="rounded-full bg-gold px-8 py-4 font-semibold text-primary-foreground shadow-[0_10px_40px_-10px_var(--primary)] transition-transform hover:scale-105">{t.book}</a>
-              <a href="#prices" className="rounded-full border border-primary/50 px-8 py-4 text-primary transition-colors hover:bg-primary/10">{t.prices}</a>
-            </div>
-          </div>
-          <div className="order-1 mx-auto w-full max-w-[260px] sm:max-w-xs lg:order-none lg:max-w-sm">
-            <div className="relative">
-              <div className="absolute -inset-3 rounded-t-full border border-primary/30" />
-              <video
-                className="relative aspect-[3/4] w-full rounded-t-full object-cover"
-                src={portraitVideo}
-                autoPlay muted loop playsInline preload="auto"
-                poster={photo.url}
-              />
-            </div>
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-28 text-center">
+          <p className="animate-rise text-xs uppercase tracking-[0.4em] text-primary" key={lang + "k"}>{t.tagline}</p>
+          <h1 key={lang} className="animate-rise mt-6 whitespace-pre-line font-display text-6xl leading-[0.95] sm:text-8xl lg:text-9xl">
+            {t.heroTitle.split("\n")[0]}
+            <br />
+            <span className="italic text-gold">{t.heroTitle.split("\n")[1]}</span>
+          </h1>
+          <p className="animate-rise mx-auto mt-8 max-w-xl text-lg text-foreground/80" style={{ animationDelay: ".2s" }}>{t.heroText}</p>
+          <div className="animate-rise mt-10 flex flex-wrap justify-center gap-4" style={{ animationDelay: ".4s" }}>
+            <a href="#contact" className="rounded-full bg-gold px-8 py-4 font-semibold text-primary-foreground shadow-[0_10px_40px_-10px_var(--primary)] transition-transform hover:scale-105">{t.book}</a>
+            <a href="#prices" className="rounded-full border border-primary/50 px-8 py-4 text-primary transition-colors hover:bg-primary/10">{t.prices}</a>
           </div>
         </div>
       </section>
