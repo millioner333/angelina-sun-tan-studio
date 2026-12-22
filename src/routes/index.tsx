@@ -161,8 +161,16 @@ function Index() {
 
       <section id="order" className="border-t border-border bg-card px-6 py-20 text-center">
         <p className="text-xs uppercase tracking-[0.4em] text-primary">ANGELINA · Telegram</p>
-        <h2 className="mt-4 font-display text-4xl sm:text-5xl">{lang === "ru" ? "Оставьте заявку" : lang === "ba" ? "Ғариза ҡалдырығыҙ" : "Send a request"}</h2>
-        <p className="mx-auto mt-5 max-w-xl text-muted-foreground">{lang === "ru" ? "Наш бот проведёт лёгкую проверку и по очереди спросит имя, телефон и интересующий продукт." : lang === "ba" ? "Бот тикшереү үткәрәсәк, исемегеҙҙе, телефонығыҙҙы һәм ҡыҙыҡһынған продуктығыҙҙы һорайсаҡ." : "Our bot will run a quick check, then ask for your name, phone number and the product you are interested in, one at a time."}</p>
+        <h2 className="mt-4 font-display text-4xl sm:text-5xl">{lang === "ru" ? "Запись в студию" : lang === "ba" ? "Студияға яҙылыу" : "Book a studio visit"}</h2>
+        <p className="mx-auto mt-5 max-w-xl text-muted-foreground">{lang === "ru" ? "Нажмите «ЗАПИСЬ»: в Telegram вас ждёт лёгкая капча, подтверждение согласия и три вопроса по одному. Готовая заявка поступит в ANGELINA." : lang === "ba" ? "«ЗАПИСЬ» төймәһенә баҫығыҙ: Telegram ботында ябай тикшереү, ризалыҡты раҫлау һәм бер-бер артлы өс һорау буласаҡ. Ғариза ANGELINA студияһына ебәреләсәк." : "Tap ЗАПИСЬ: our Telegram bot will guide you through a quick check, consent and three questions, one at a time. Your request will be sent to ANGELINA."}</p>
+        <ol className="mx-auto mt-8 grid max-w-3xl gap-4 text-left sm:grid-cols-3">
+          {(lang === "ru" ? ["Ваше имя?", "Ваш номер телефона?", "Какой продукт вас интересует?"] : lang === "ba" ? ["Исемегеҙ?", "Телефон номерығыҙ?", "Ниндәй продукт һеҙҙе ҡыҙыҡһындыра?"] : ["Your name?", "Your phone number?", "Which product interests you?"]).map((question, i) => (
+            <li key={question} className="rounded-lg border border-primary/20 bg-background p-5">
+              <span className="font-display text-2xl text-gold">0{i + 1}</span>
+              <p className="mt-2 text-sm">{question}</p>
+            </li>
+          ))}
+        </ol>
         <a href="https://t.me/angelina77bot?start=order" target="_blank" rel="noreferrer" className="mt-8 inline-block rounded-full bg-gold px-10 py-4 font-semibold text-primary-foreground">ЗАПИСЬ</a>
         <p className="mt-4 text-sm text-muted-foreground">{lang === "ru" ? "Откроется Telegram. Нажмите «Начать» в боте." : lang === "ba" ? "Telegram асыласаҡ. Ботта «Башларға» баҫығыҙ." : "Telegram will open. Tap Start in the bot."}</p>
         <a href="/privacy" className="mt-4 inline-block text-sm text-primary underline">Политика конфиденциальности</a>
