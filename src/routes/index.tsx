@@ -159,6 +159,15 @@ function Index() {
         </div>
       </section>
 
+      <section id="order" className="border-t border-border bg-card px-6 py-20 text-center">
+        <p className="text-xs uppercase tracking-[0.4em] text-primary">ANGELINA · Telegram</p>
+        <h2 className="mt-4 font-display text-4xl sm:text-5xl">{lang === "ru" ? "Оставьте заявку" : lang === "ba" ? "Ғариза ҡалдырығыҙ" : "Send a request"}</h2>
+        <p className="mx-auto mt-5 max-w-xl text-muted-foreground">{lang === "ru" ? "Наш бот проведёт лёгкую проверку и по очереди спросит имя, телефон и интересующий продукт." : lang === "ba" ? "Бот тикшереү үткәрәсәк, исемегеҙҙе, телефонығыҙҙы һәм ҡыҙыҡһынған продуктығыҙҙы һорайсаҡ." : "Our bot will run a quick check, then ask for your name, phone number and the product you are interested in, one at a time."}</p>
+        <a href="https://t.me/angelina77bot?start=order" target="_blank" rel="noreferrer" className="mt-8 inline-block rounded-full bg-gold px-10 py-4 font-semibold text-primary-foreground">ЗАКАЗАТЬ</a>
+        <p className="mt-4 text-sm text-muted-foreground">{lang === "ru" ? "Откроется Telegram. Нажмите «Начать» в боте." : lang === "ba" ? "Telegram асыласаҡ. Ботта «Башларға» баҫығыҙ." : "Telegram will open. Tap Start in the bot."}</p>
+        <a href="/privacy" className="mt-4 inline-block text-sm text-primary underline">Политика конфиденциальности</a>
+      </section>
+
       <section id="contact" className="relative overflow-hidden border-t border-border py-28 text-center">
         <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-3xl" />
         <div className="relative mx-auto max-w-3xl px-6">

@@ -30,5 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Telegram order conversations use server-only Bot API calls and private Cloud session/outbox tables; webhook requests verify Telegram's secret header before any data access, so public visitors cannot read or submit bot updates.
 - Cookie consent goes only through src/lib/consent.ts (Lovable consent module); consentAskEverywhere is true because visitors are in Russia, outside default consent regions.
 - Legal pages (/privacy, /offer) are in Russian and use components/LegalPage; operator details live in OPERATOR in components/SiteFooter.tsx so footer and legal text stay in sync.

@@ -14,13 +14,80 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      telegram_order_sessions: {
+        Row: {
+          captcha: number
+          chat_id: number
+          last_update: number
+          name: string
+          phone: string
+          step: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          captcha: number
+          chat_id: number
+          last_update?: number
+          name?: string
+          phone?: string
+          step: string
+          updated_at?: string
+        }
+        Update: {
+          captcha?: number
+          chat_id?: number
+          last_update?: number
+          name?: string
+          phone?: string
+          step?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      telegram_order_updates: {
+        Row: {
+          chat_id: number
+          created_at: string
+          lease_until: string | null
+          messages: NonNullable<Json>
+          next_message: number
+          update_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          chat_id: number
+          created_at?: string
+          lease_until?: string | null
+          messages: NonNullable<Json>
+          next_message?: number
+          update_id: number
+        }
+        Update: {
+          chat_id?: number
+          created_at?: string
+          lease_until?: string | null
+          messages?: NonNullable<Json>
+          next_message?: number
+          update_id?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      commit_telegram_order: {
+        Args: {
+          p_chat: number
+          p_expected: number
+          p_messages: Json
+          p_session: Json
+          p_update: number
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never
