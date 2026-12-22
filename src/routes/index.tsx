@@ -8,6 +8,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "ANGELINA — студия моментального загара, Кумертау" },
       { name: "description", content: "Моментальный загар в Кумертау: ровный, естественный оттенок за 15 минут без солнца и солярия." },
+      { property: "og:title", content: "ANGELINA — студия моментального загара, Кумертау" },
+      { property: "og:description", content: "Моментальный загар в Кумертау: ровный, естественный оттенок за 15 минут без солнца и солярия." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       { rel: "preload", href: "/angelina_hero.mp4", as: "video", type: "video/mp4" },
@@ -27,6 +31,7 @@ const aboutVideo = "/angelina_about.mp4";
 const heroPoster = "/angelina_hero_poster.jpg";
 const portraitPoster = "/angelina_portrait_poster.jpg";
 const aboutPoster = "/angelina_about_poster.jpg";
+const yandexMapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent("г. Кумертау, ул. Карла Маркса, 29, 5-й этаж")}`;
 const ids = ["about", "services", "prices", "contact"];
 
 function Index() {
@@ -176,7 +181,15 @@ function Index() {
             <p>{t.address}</p>
             <p>{t.hours}</p>
           </div>
-          <a href="tel:+79279499177" className="mt-10 inline-block rounded-full bg-gold px-10 py-4 font-semibold text-primary-foreground transition-transform hover:scale-105">
+          <a
+            href={yandexMapUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mx-auto mt-5 block w-fit font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-gold"
+          >
+            {t.mapLink}
+          </a>
+          <a href="tel:+79279499177" className="mt-8 inline-block rounded-full bg-gold px-10 py-4 font-semibold text-primary-foreground transition-transform hover:scale-105">
             {t.book} · {t.phone}
           </a>
         </div>
