@@ -16,10 +16,8 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "preload", href: "/angelina_hero.mp4", as: "video", type: "video/mp4" },
       { rel: "preload", href: "/angelina_portrait.mp4", as: "video", type: "video/mp4" },
-      { rel: "preload", href: "/angelina_about.mp4", as: "video", type: "video/mp4" },
       { rel: "preload", href: "/angelina_hero_poster.jpg", as: "image", type: "image/jpeg" },
       { rel: "preload", href: "/angelina_portrait_poster.jpg", as: "image", type: "image/jpeg" },
-      { rel: "preload", href: "/angelina_about_poster.jpg", as: "image", type: "image/jpeg" },
     ],
   }),
   component: Index,
@@ -27,10 +25,8 @@ export const Route = createFileRoute("/")({
 
 const heroVideo = "/angelina_hero.mp4";
 const portraitVideo = "/angelina_portrait.mp4";
-const aboutVideo = "/angelina_about.mp4";
 const heroPoster = "/angelina_hero_poster.jpg";
 const portraitPoster = "/angelina_portrait_poster.jpg";
-const aboutPoster = "/angelina_about_poster.jpg";
 const yandexMapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent("г. Кумертау, ул. Карла Маркса, 29, 5-й этаж")}`;
 const ids = ["about", "services", "prices", "contact"];
 
@@ -103,17 +99,8 @@ function Index() {
         </div>
       </section>
 
-      <section id="about" className="relative">
-        <div className="relative w-full overflow-hidden border-y border-border">
-          <video
-            className="h-[70vh] max-h-[820px] min-h-[440px] w-full object-cover"
-            src={aboutVideo}
-            autoPlay muted loop playsInline preload="auto"
-            poster={aboutPoster}
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-background/70 via-transparent to-background" />
-        </div>
-        <div className="mx-auto max-w-7xl px-6 pb-28 pt-14">
+      <section id="about" className="relative py-28">
+        <div className="mx-auto max-w-7xl px-6">
           <p className="text-xs uppercase tracking-[0.4em] text-primary">{t.aboutKicker}</p>
           <h2 className="mt-4 font-display text-5xl leading-tight">{t.aboutTitle}</h2>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">{t.aboutText}</p>
