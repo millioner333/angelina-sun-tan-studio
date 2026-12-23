@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const OWNER_CHAT = 8619890195;
 export const PRIVACY_URL = "https://angelina-sun-tan-studio.lovable.app/privacy";
+export const OFFER_URL = "https://angelina-sun-tan-studio.lovable.app/offer";
 export const updateSchema = z.object({
   update_id: z.number().int().nonnegative(),
   message: z.object({
@@ -30,11 +31,17 @@ export function planOrder(chat: number, text: string, old: Session | null, a: nu
   } else if (session.step === "captcha") {
     if (text.trim() !== String(session.captcha)) reply("Не совсем верно. Попробуйте решить тот же пример ещё раз.");
     else {
+      session = { ...session, step: "offer" };
+      reply(`Перед оформлением заявки примите публичную оферту ANGELINA. Оферта: ${OFFER_URL}`, { keyboard: [[{ text: "Принимаю оферту ✅" }]], resize_keyboard: true, one_time_keyboard: true });
+    }
+  } else if (session.step === "offer") {
+    if (text !== "Принимаю оферту ✅") reply("Чтобы продолжить, нажмите «Принимаю оферту ✅» или отмените: /cancel.");
+    else {
       session = { ...session, step: "consent" };
-      reply(`Перед вопросами подтвердите согласие на обработку имени, телефона и выбранного продукта для получения и обработки заявки ANGELINA. Заявка будет отправлена владельцу в Telegram. Политика: ${PRIVACY_URL}\nОтозвать согласие: millioner333kai@gmail.com.`, { keyboard: [[{ text: "Согласен на обработку заявки" }]], resize_keyboard: true, one_time_keyboard: true });
+      reply(`Подтвердите согласие на обработку имени, телефона и выбранного продукта для получения и обработки заявки ANGELINA. Заявка будет отправлена владельцу в Telegram. Политика: ${PRIVACY_URL}\nОтозвать согласие: millioner333kai@gmail.com.`, { keyboard: [[{ text: "Даю согласие на обработку данных ✅" }]], resize_keyboard: true, one_time_keyboard: true });
     }
   } else if (session.step === "consent") {
-    if (text !== "Согласен на обработку заявки") reply("Чтобы продолжить, нажмите «Согласен на обработку заявки» или отмените: /cancel.");
+    if (text !== "Даю согласие на обработку данных ✅") reply("Чтобы продолжить, нажмите «Даю согласие на обработку данных ✅» или отмените: /cancel.");
     else { session = { ...session, step: "name" }; reply("Ваше имя?", { remove_keyboard: true }); }
   } else if (session.step === "name") {
     const name = nameSchema.safeParse(text);
@@ -48,7 +55,7 @@ export function planOrder(chat: number, text: string, old: Session | null, a: nu
     const product = productSchema.safeParse(text);
     if (!product.success) reply("Напишите название продукта или услуги, от 2 до 300 символов.");
     else {
-      messages.push({ chat_id: OWNER_CHAT, text: `Новая заявка ANGELINA\nИмя: ${session.name}\nТелефон: +${session.phone}\nПродукт: ${product.data}\nСогласие на обработку заявки получено.` });
+      messages.push({ chat_id: OWNER_CHAT, text: `Новая заявка ANGELINA\nИмя: ${session.name}\nТелефон: +${session.phone}\nПродукт: ${product.data}\nОферта принята. Согласие на обработку данных получено.` });
       reply("Спасибо! Ваша заявка отправлена в ANGELINA. Новая заявка: /start.");
       session = { step: "done", captcha: 0, name: "", phone: "" };
     }

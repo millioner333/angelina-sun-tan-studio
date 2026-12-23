@@ -8,11 +8,15 @@ describe("Заявки Telegram", () => {
     expect(start.messages[0]?.text).toContain("2 + 3");
     expect(planOrder(1, "4", start.session, 2, 3).session.step).toBe("captcha");
   });
-  it("не спрашивает имя до явного согласия", () => {
+  it("не спрашивает имя до принятия оферты и явного согласия", () => {
     const captcha = planOrder(1, "5", blank, 2, 3);
-    expect(captcha.session.step).toBe("consent");
-    expect(planOrder(1, "нет", captcha.session, 2, 3).session.step).toBe("consent");
-    expect(planOrder(1, "Согласен на обработку заявки", captcha.session, 2, 3).messages[0]?.text).toBe("Ваше имя?");
+    expect(captcha.session.step).toBe("offer");
+    expect(planOrder(1, "нет", captcha.session, 2, 3).session.step).toBe("offer");
+    expect(planOrder(1, "Даю согласие на обработку данных ✅", captcha.session, 2, 3).session.step).toBe("offer");
+    const offer = planOrder(1, "Принимаю оферту ✅", captcha.session, 2, 3);
+    expect(offer.session.step).toBe("consent");
+    expect(planOrder(1, "Согласен на обработку заявки", offer.session, 2, 3).session.step).toBe("consent");
+    expect(planOrder(1, "Даю согласие на обработку данных ✅", offer.session, 2, 3).messages[0]?.text).toBe("Ваше имя?");
   });
   it("задаёт три вопроса по одному и отправляет заявку владельцу", () => {
     const name = planOrder(1, "Анна", { ...blank, step: "name" }, 2, 3);
