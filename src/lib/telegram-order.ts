@@ -18,7 +18,7 @@ const nameSchema = z.string().trim().min(2).max(100).regex(/^[\p{L}\p{M}\s.'’-
 const phoneSchema = z.string().trim().max(40).regex(/^\+?[\d\s()-]+$/).transform(s => s.replace(/\D/g, "")).refine(s => s.length >= 10 && s.length <= 15);
 const productSchema = z.string().trim().min(2).max(300);
 
-export function planOrder(chat: number, text: string, old: Session | null, a: number, b: number) {
+export function planOrder(chat: number, text: string, old: Session | null, a: number, b: number, orderId?: string) {
   let session: Session = old ?? { step: "captcha", captcha: a + b, name: "", phone: "" };
   const messages: Outgoing[] = [];
   const reply = (message: string, markup?: Outgoing["reply_markup"]) => messages.push({ chat_id: chat, text: message, ...(markup ? { reply_markup: markup } : {}) });
@@ -55,7 +55,7 @@ export function planOrder(chat: number, text: string, old: Session | null, a: nu
     const product = productSchema.safeParse(text);
     if (!product.success) reply("Напишите название продукта или услуги, от 2 до 300 символов.");
     else {
-      messages.push({ chat_id: OWNER_CHAT, text: `Новая заявка ANGELINA\nИмя: ${session.name}\nТелефон: +${session.phone}\nПродукт: ${product.data}\nОферта принята. Согласие на обработку данных получено.` });
+      messages.push({ chat_id: OWNER_CHAT, text: `Новая заявка из Telegram · ANGELINA\n№ ${orderId ?? crypto.randomUUID()}\nИмя: ${session.name}\nТелефон: ${session.phone}\nПродукт: ${product.data}` });
       reply("Спасибо! Ваша заявка отправлена в ANGELINA. Новая заявка: /start.");
       session = { step: "done", captcha: 0, name: "", phone: "" };
     }
